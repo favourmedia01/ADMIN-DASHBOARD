@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Celeste</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+body { background:#000; color:#fff; font-family:'Plus Jakarta Sans',sans-serif; }
+.glass{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+input{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important}
+input:focus{border-color:#00ff40!important;outline:none}
+.hidden{display:none}
+.loader{width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top:3px solid #00ff40;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{100%{transform:rotate(360deg)}}
+</style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-6">
+
+<!-- LOGIN -->
+<div id="login-card" class="glass w-full max-w-sm rounded-[30px] p-8">
+  <h1 class="text-2xl font-black text-green-500 mb-6">ADMIN LOGIN</h1>
+
+  <input id="user" placeholder="Username" class="w-full p-4 rounded-xl mb-4">
+
+  <div class="relative">
+    <input id="pass" type="password" placeholder="Password" class="w-full p-4 pr-12 rounded-xl">
+    <i id="togglePass" class="fas fa-eye absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-400"></i>
+  </div>
+
+  <button onclick="handleLogin()" class="w-full mt-6 bg-green-500 text-black font-black p-4 rounded-xl">
+    LOG IN
+  </button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash-card" class="glass w-full max-w-2xl rounded-[30px] p-8 hidden">
+  <h1 class="text-xl font-black text-green-500 mb-6">Landing Page Group Links</h1>
+
+  <!-- ONLY ONE CONTAINER -->
+  <div class="space-y-6">
+
+  <!-- Landing Page 1 -->
+  <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+    <label class="text-xs font-bold text-green-500 uppercase">
+      Landing Page 1
+    </label>
+    <input id="page1" placeholder="Paste group link"
+      class="w-full p-4 mt-2 rounded-xl">
+  </div>
+
+  <!-- Landing Page 2 -->
+  <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+    <label class="text-xs font-bold text-green-500 uppercase">
+      Landing Page 2
+    </label>
+    <input id="page2" placeholder="Paste group link"
+      class="w-full p-4 mt-2 rounded-xl">
+  </div>
+
+</div>
+      <div class="pt-4 pb-10">
+    <button onclick="handleSave()" id="saveBtn"
+      class="w-full bg-green-500 text-black font-black p-5 rounded-2xl">
+      SAVE & UPDATE WEBSITE
+    </button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC6nIxI9qratZatVZ1Bi5jV0vL86Nt37ws",
+  authDomain: "celeste-4d97f.firebaseapp.com",
+  projectId: "celeste-4d97f",
+  storageBucket: "celeste-4d97f.firebasestorage.app",
+  messagingSenderId: "706639090650",
+  appId: "1:706639090650:web:f43477bd0593887eece6e3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const saveBtn = document.getElementById("saveBtn");
+
+await signInAnonymously(auth);
+
+/* LOAD */
+async function loadLinks() {
+  const p1 = await getDoc(doc(db, "LandingPages", "page1"));
+  const p2 = await getDoc(doc(db, "LandingPages", "page2"));
+
+  if (p1.exists()) page1.value = p1.data().groupLink || "";
+  if (p2.exists()) page2.value = p2.data().groupLink || "";
+}
+loadLinks();
+
+/* SAVE */
+window.handleSave = async () => {
+  saveBtn.innerHTML = "SAVING...";
+  saveBtn.disabled = true;
+
+  await setDoc(doc(db, "LandingPages", "page1"), {
+    groupLink: page1.value
+  });
+
+  await setDoc(doc(db, "LandingPages", "page2"), {
+    groupLink: page2.value
+  });
+
+  alert("Updated Successfully");
+  saveBtn.innerHTML = "SAVE & UPDATE WEBSITE";
+  saveBtn.disabled = false;
+};
+
+/* ===== PASSWORD TOGGLE ===== */
+const toggleIcon = document.getElementById("togglePass");
+if (toggleIcon) {
+  toggleIcon.addEventListener("click", () => {
+    if (passInput.type === "password") {
+      passInput.type = "text";
+      toggleIcon.classList.remove("fa-eye");
+      toggleIcon.classList.add("fa-eye-slash");
+    } else {
+      passInput.type = "password";
+      toggleIcon.classList.remove("fa-eye-slash");
+      toggleIcon.classList.add("fa-eye");
+    }
+  });
+}
+
+/* ===== INPUT REFERENCES (FIX) ===== */
+const passInput = document.getElementById("pass");
+const userInput = document.getElementById("user");
+const loginCard = document.getElementById("login-card");
+const dashCard  = document.getElementById("dash-card");
+
+/* ===== LOGIN FUNCTION (FIX) ===== */
+window.handleLogin = async () => {
+  if (userInput.value !== "admin" || passInput.value !== "CELESTE") {
+    alert("Invalid Credentials");
+    return;
+  }
+
+  loginCard.classList.add("hidden");
+  dashCard.classList.remove("hidden");
+};
+
+</script>
+
+</body>
+</html>
