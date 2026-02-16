@@ -17,8 +17,47 @@ input:focus{border-color:#00ff40!important;outline:none}
 .hidden{display:none}
 .loader{width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top:3px solid #00ff40;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{100%{transform:rotate(360deg)}}
+  @keyframes scaleIn {
+  0% { transform: scale(.85); opacity:0 }
+  100% { transform: scale(1); opacity:1 }
+}
+.animate-scaleIn { animation: scaleIn .2s ease-out; }
+
+.success-anim {
+  animation: popSuccess .5s ease;
+}
+@keyframes popSuccess {
+  0% { transform: scale(.6); opacity:0 }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity:1 }
+}
 </style>
 </head>
+
+  <!-- MODAL -->
+<div id="custom-modal" class="fixed inset-0 hidden items-center justify-center z-50">
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-md"></div>
+
+  <!-- Modal Card -->
+  <div class="glass relative w-full max-w-sm rounded-[30px] p-8 text-center animate-scaleIn">
+
+    <div id="modal-icon"
+      class="w-16 h-16 mx-auto mb-5 flex items-center justify-center rounded-full text-2xl">
+    </div>
+
+    <h2 id="modal-text"
+      class="text-lg font-black uppercase tracking-tight">
+    </h2>
+
+    <button onclick="closeModal()"
+      class="mt-6 bg-green-500 text-black font-black px-6 py-3 rounded-xl transition hover:brightness-110">
+      OK
+    </button>
+
+  </div>
+</div>
 
 <body class="flex items-center justify-center min-h-screen p-6">
 
@@ -138,7 +177,7 @@ window.handleSave = async () => {
     groupLink: page3.value
   });
 
-  alert("Updated Successfully");
+  showModal("Website Updated Successfully", "success");
   saveBtn.innerHTML = "SAVE & UPDATE WEBSITE";
   saveBtn.disabled = false;
 };
@@ -168,7 +207,7 @@ const dashCard  = document.getElementById("dash-card");
 /* ===== LOGIN FUNCTION (FIX) ===== */
 window.handleLogin = async () => {
   if (userInput.value !== "admin" || passInput.value !== "CELESTE") {
-    alert("Invalid Credentials");
+    showModal("Incorrect Credentials", "error");
     return;
   }
 
@@ -176,6 +215,38 @@ window.handleLogin = async () => {
   dashCard.classList.remove("hidden");
 };
 
+  function showModal(message, type) {
+  const modal = document.getElementById("custom-modal");
+  const text = document.getElementById("modal-text");
+  const iconBox = document.getElementById("modal-icon");
+
+  text.textContent = message;
+
+  if (type === "error") {
+    iconBox.innerHTML = '<i class="fas fa-xmark"></i>';
+    iconBox.className =
+      "w-16 h-16 mx-auto mb-5 flex items-center justify-center rounded-full text-2xl bg-red-500/10 text-red-500";
+  }
+
+  if (type === "success") {
+    iconBox.innerHTML = '<i class="fas fa-check"></i>';
+    iconBox.className =
+      "w-16 h-16 mx-auto mb-5 flex items-center justify-center rounded-full text-2xl bg-green-500/10 text-green-500 success-anim";
+  }
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+
+  document.body.classList.add("overflow-hidden");
+}
+
+window.closeModal = () => {
+  const modal = document.getElementById("custom-modal");
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+
+  document.body.classList.remove("overflow-hidden");
+};
 </script>
 
 </body>
