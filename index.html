@@ -104,6 +104,7 @@ const auth = getAuth(app);
 
 const page1 = document.getElementById("page1");
 const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
 const saveBtn = document.getElementById("saveBtn");
 
 await signInAnonymously(auth);
@@ -112,9 +113,11 @@ await signInAnonymously(auth);
 async function loadLinks() {
   const p1 = await getDoc(doc(db, "LandingPages", "page1"));
   const p2 = await getDoc(doc(db, "LandingPages", "page2"));
+  const p3 = await getDoc(doc(db, "LandingPages", "page3"));
 
   if (p1.exists()) page1.value = p1.data().groupLink || "";
   if (p2.exists()) page2.value = p2.data().groupLink || "";
+  if (p3.exists()) page3.value = p3.data().groupLink || "";
 }
 loadLinks();
 
@@ -126,9 +129,13 @@ window.handleSave = async () => {
   await setDoc(doc(db, "LandingPages", "page1"), {
     groupLink: page1.value
   });
-
+  
   await setDoc(doc(db, "LandingPages", "page2"), {
     groupLink: page2.value
+  });
+
+  await setDoc(doc(db, "LandingPages", "page3"), {
+    groupLink: page3.value
   });
 
   alert("Updated Successfully");
