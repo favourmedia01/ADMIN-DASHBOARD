@@ -182,9 +182,9 @@ const auth = getAuth(app);
 const page1 = document.getElementById("page1");
 const page2 = document.getElementById("page2");
 const page3 = document.getElementById("page3");
-const page3 = document.getElementById("page4");
-  const page3 = document.getElementById("page5");
-  const page3 = document.getElementById("page6");
+const page4 = document.getElementById("page4");
+  const page5 = document.getElementById("page5");
+  const page6 = document.getElementById("page6");
 const saveBtn = document.getElementById("saveBtn");
 
 await signInAnonymously(auth);
@@ -201,9 +201,9 @@ async function loadLinks() {
   if (p1.exists()) page1.value = p1.data().groupLink || "";
   if (p2.exists()) page2.value = p2.data().groupLink || "";
   if (p3.exists()) page3.value = p3.data().groupLink || "";
-   if (p4.exists()) page4.value = p3.data().groupLink || "";
-   if (p5.exists()) page5.value = p3.data().groupLink || "";
-   if (p6.exists()) page6.value = p3.data().groupLink || "";
+   if (p4.exists()) page4.value = p4.data().groupLink || "";
+   if (p5.exists()) page5.value = p5.data().groupLink || "";
+   if (p6.exists()) page6.value = p6.data().groupLink || "";
 }
 loadLinks();
 
@@ -263,7 +263,6 @@ const passInput = document.getElementById("pass");
 const userInput = document.getElementById("user");
 const loginCard = document.getElementById("login-card");
 const dashCard  = document.getElementById("dash-card");
-  }
 
 /* ===== LOGIN FUNCTION (FIX) ===== */
 window.handleLogin = async () => {
