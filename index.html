@@ -113,6 +113,45 @@ input:focus{border-color:#00ff40!important;outline:none}
   >
     </div>
 
+    <!-- Landing Page 4 -->
+<div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+  <label class="text-xs font-bold text-green-500 uppercase">
+    Landing Page 4
+  </label>
+  <input 
+    type="text"
+    id="page4"
+    class="w-full p-4 mt-2 rounded-xl"
+    placeholder="Paste group link"
+  >
+</div>
+
+    <!-- Landing Page 5 -->
+<div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+  <label class="text-xs font-bold text-green-500 uppercase">
+    Landing Page 5
+  </label>
+  <input 
+    type="text"
+    id="page5"
+    class="w-full p-4 mt-2 rounded-xl"
+    placeholder="Paste group link"
+  >
+</div>
+
+    <!-- Landing Page 6 -->
+<div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+  <label class="text-xs font-bold text-green-500 uppercase">
+    Landing Page 6
+  </label>
+  <input 
+    type="text"
+    id="page6"
+    class="w-full p-4 mt-2 rounded-xl"
+    placeholder="Paste group link"
+  >
+</div>
+
 </div>
       <div class="pt-4 pb-10">
     <button onclick="handleSave()" id="saveBtn"
@@ -143,6 +182,9 @@ const auth = getAuth(app);
 const page1 = document.getElementById("page1");
 const page2 = document.getElementById("page2");
 const page3 = document.getElementById("page3");
+const page3 = document.getElementById("page4");
+  const page3 = document.getElementById("page5");
+  const page3 = document.getElementById("page6");
 const saveBtn = document.getElementById("saveBtn");
 
 await signInAnonymously(auth);
@@ -152,10 +194,16 @@ async function loadLinks() {
   const p1 = await getDoc(doc(db, "LandingPages", "page1"));
   const p2 = await getDoc(doc(db, "LandingPages", "page2"));
   const p3 = await getDoc(doc(db, "LandingPages", "page3"));
+  const p4 = await getDoc(doc(db, "LandingPages", "page4"));
+  const p5 = await getDoc(doc(db, "LandingPages", "page5"));
+  const p6 = await getDoc(doc(db, "LandingPages", "page6"));
 
   if (p1.exists()) page1.value = p1.data().groupLink || "";
   if (p2.exists()) page2.value = p2.data().groupLink || "";
   if (p3.exists()) page3.value = p3.data().groupLink || "";
+   if (p4.exists()) page4.value = p3.data().groupLink || "";
+   if (p5.exists()) page5.value = p3.data().groupLink || "";
+   if (p6.exists()) page6.value = p3.data().groupLink || "";
 }
 loadLinks();
 
@@ -175,6 +223,19 @@ window.handleSave = async () => {
   await setDoc(doc(db, "LandingPages", "page3"), {
     groupLink: page3.value
   });
+
+    await setDoc(doc(db, "LandingPages", "page4"), {
+    groupLink: page4.value
+  });
+
+    await setDoc(doc(db, "LandingPages", "page5"), {
+    groupLink: page5.value
+  });
+
+    await setDoc(doc(db, "LandingPages", "page6"), {
+    groupLink: page6.value
+  });
+
 
   showModal("Website Updated Successfully", "success");
   saveBtn.innerHTML = "SAVE & UPDATE WEBSITE";
