@@ -242,12 +242,6 @@ window.handleSave = async () => {
   saveBtn.disabled = false;
 };
 
-  /* ===== INPUT REFERENCES (FIX) ===== */
-const passInput = document.getElementById("pass");
-const userInput = document.getElementById("user");
-const loginCard = document.getElementById("login-card");
-const dashCard  = document.getElementById("dash-card");
-
 /* ===== PASSWORD TOGGLE ===== */
 const toggleIcon = document.getElementById("togglePass");
 if (toggleIcon) {
@@ -263,6 +257,13 @@ if (toggleIcon) {
     }
   });
 }
+
+    /* ===== INPUT REFERENCES (FIX) ===== */
+const passInput = document.getElementById("pass");
+const userInput = document.getElementById("user");
+const loginCard = document.getElementById("login-card");
+const dashCard  = document.getElementById("dash-card");
+  }
 
 /* ===== LOGIN FUNCTION (FIX) ===== */
 window.handleLogin = async () => {
